@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* テーマカラー（CSS変数）の初期値。
+   LandingShell がインラインstyleで上書きするため、ここに置く値は
+   未マウント時のフラッシュ防止用フォールバック。 */
+:root {
+  --color-primary: #1e3a5f;
+  --color-primary-dark: #142845;
+  --color-primary-light: #3d5a82;
+  --color-primary-soft: #eef2f8;
+  --color-accent: #b8945b;
+  --color-surface: #fbfaf7;
+}
+
+html,
+body {
+  background-color: #fbfaf7;
+  color: #1a1a1a;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* フォーム共通スタイル。文中に直接書くと冗長になるため、コンポーネント層で集約。 */
+@layer components {
+  .form-input {
+    @apply w-full rounded-md border border-line bg-paper px-4 py-3 text-sm text-ink shadow-inner outline-none transition-colors;
+  }
+  .form-input:focus {
+    border-color: var(--color-primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+  .form-input::placeholder {
+    color: #b5b5b5;
+  }
+}
+
+/* ユーザーが motion-reduce を指定している場合は全アニメーションを最小化。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
